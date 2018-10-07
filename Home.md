@@ -87,6 +87,6 @@ Functions available as of today:-
 
 So, a complex filter that uses multiple functions could look like:- (as expected, semi-colon separated list)
 
-`!contains(status_code, "200"); regex(uri, "www.*")`
+`!contains(status_code, "200"); regex(uri, "www.*");`
 
 Means, this filter ensures that we process only lines that have `status_code != 200` and the `uri` field matches the regex `www.*`. Basically, we're trying to look for `non-200` status codes for all domains starting with `www`. 
