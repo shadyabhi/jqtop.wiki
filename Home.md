@@ -77,10 +77,14 @@ Functions supported:-
 
 Filters are a way to filter lines that'll be processed by our program. As of today, we've 3 functions available to us:- https://github.com/shadyabhi/jqtop/blob/master/constants.go#L7
 
-Multiple You can `negate` a function by prepending it with `!`. For eg, `!contains(domain, "spammy.domain.com")` will make sure that JSON docs which have value of field `domain` as `spammy.domain.com` won't be part of our stats. 
+You can `negate` a function by prepending it with `!`. For eg, `!contains(domain, "spammy.domain.com")` will make sure that JSON docs which have value of field `domain` as `spammy.domain.com` won't be part of our stats. 
 
 Functions available as of today:- 
 
 * `equals(field_name, "spammy.domain.com"`: This returns true if JSON document has a field `field_name` and it's value is "exactly" equal to `spammy.domain.com`.
 * `contains(field_name, "needle")`: This returns true if `needle` string is contained in the value of field `field_name`. 
 * `regex(field_name, "ignore.*")`: This returns true if regex `ignore.*` finds a match in the string `field_name`. 
+
+So, a complex filter that uses multiple functions could look like:- (as expected, semi-colon separated list)
+
+`contains(cquuc, "coolsite.com"); !regex(cquuc, "www.*")`
