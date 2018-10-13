@@ -32,7 +32,8 @@ We will go through each option in detail.
 
 ## `--file`
 
-This takes `path` to file that will be tailed. It's okay if the file doesn't exist on system at the time of command invocation. 
+This takes `path` to file that will be tailed.
+If this argument is nor present, the program reads from `stdin`. 
 
 ## `--interval`
 
