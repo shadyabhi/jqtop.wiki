@@ -1,5 +1,56 @@
 # October 22
 
+Using references, another 5% improvement in performance. 
+
+```
++--------------------------------+---------------+-----------+
+|          DESCRIPTION           | TIME ELAPSED  |    QPS    |
++--------------------------------+---------------+-----------+
+| 1 Go Routines: (1000000        | 0.58 seconds  | 1,710,154 |
+| lines): Parse non-existent     |               |           |
+| field                          |               |           |
++--------------------------------+---------------+-----------+
+| 1 Go Routines: (1000000        | 1.31 seconds  | 764,676   |
+| lines): Parse one simple field |               |           |
++--------------------------------+---------------+-----------+
+| 1 Go Routines: (1000000        | 1.63 seconds  | 613,824   |
+| lines): Parse one simple field |               |           |
+| with basic filter (domain      |               |           |
+| contains .com)                 |               |           |
++--------------------------------+---------------+-----------+
+| 1 Go Routines: (1000000        | 24.11 seconds | 41,474    |
+| lines): Parse one derived      |               |           |
+| field via regex                |               |           |
++--------------------------------+---------------+-----------+
+| 6 Go Routines: (1000000        | 5.89 seconds  | 169,686   |
+| lines): Parse one derived      |               |           |
+| field via regex                |               |           |
++--------------------------------+---------------+-----------+
+| 1 Go Routines: (1000000        | 23.12 seconds | 43,260    |
+| lines): Parse one derived      |               |           |
+| field with basic filter        |               |           |
+| (domain equals google.com)     |               |           |
++--------------------------------+---------------+-----------+
+| 4 Go Routines: (1000000        | 6.93 seconds  | 144,295   |
+| lines): Parse one derived      |               |           |
+| field with basic filter        |               |           |
+| (domain equals google.com)     |               |           |
++--------------------------------+---------------+-----------+
+| 12 Go Routines: (1000000       | 5.02 seconds  | 199,332   |
+| lines): Parse one derived      |               |           |
+| field with basic filter        |               |           |
+| (domain equals google.com)     |               |           |
++--------------------------------+---------------+-----------+
+| 12 Go Routines: (1000000       | 4.94 seconds  | 202,226   |
+| lines): Parse multiple         |               |           |
+| fields(simple/derived) with    |               |           |
+| basic filter (domain equals    |               |           |
+| google.com)                    |               |           |
++--------------------------------+---------------+-----------+
+```
+
+# October 22
+
 Locking is now limited to only one field. Previously, all fields did locking and wrote on the same variable. 
 
 It's now `~40-60 percent` faster for real-world cases.
