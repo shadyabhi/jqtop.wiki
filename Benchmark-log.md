@@ -2,7 +2,7 @@
 
 Locking is now limited to only one field. Previously, all fields did locking and wrote on the same variable. 
 
-It's now 60 percent faster for real-world cases.
+It's now `~40-60 percent` faster for real-world cases.
 
 https://github.com/shadyabhi/jqtop/commit/10c4b15d1da1f727e912276034509494d4c1251c
 
