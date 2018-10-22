@@ -1,3 +1,52 @@
+# October 22
+
+```
++--------------------------------+---------------+-----------+
+|          DESCRIPTION           | TIME ELAPSED  |    QPS    |
++--------------------------------+---------------+-----------+
+| 1 Go Routines: (1000000        | 0.59 seconds  | 1,696,691 |
+| lines): Parse non-existent     |               |           |
+| field                          |               |           |
++--------------------------------+---------------+-----------+
+| 1 Go Routines: (1000000        | 1.32 seconds  | 755,964   |
+| lines): Parse one simple field |               |           |
++--------------------------------+---------------+-----------+
+| 1 Go Routines: (1000000        | 1.57 seconds  | 638,848   |
+| lines): Parse one simple field |               |           |
+| with basic filter (domain      |               |           |
+| contains .com)                 |               |           |
++--------------------------------+---------------+-----------+
+| 1 Go Routines: (1000000        | 23.32 seconds | 42,883    |
+| lines): Parse one derived      |               |           |
+| field via regex                |               |           |
++--------------------------------+---------------+-----------+
+| 6 Go Routines: (1000000        | 5.95 seconds  | 168,043   |
+| lines): Parse one derived      |               |           |
+| field via regex                |               |           |
++--------------------------------+---------------+-----------+
+| 1 Go Routines: (1000000        | 22.44 seconds | 44,566    |
+| lines): Parse one derived      |               |           |
+| field with basic filter        |               |           |
+| (domain equals google.com)     |               |           |
++--------------------------------+---------------+-----------+
+| 4 Go Routines: (1000000        | 6.94 seconds  | 144,111   |
+| lines): Parse one derived      |               |           |
+| field with basic filter        |               |           |
+| (domain equals google.com)     |               |           |
++--------------------------------+---------------+-----------+
+| 12 Go Routines: (1000000       | 5.12 seconds  | 195,268   |
+| lines): Parse one derived      |               |           |
+| field with basic filter        |               |           |
+| (domain equals google.com)     |               |           |
++--------------------------------+---------------+-----------+
+| 12 Go Routines: (1000000       | 5.25 seconds  | 190,440   |
+| lines): Parse multiple         |               |           |
+| fields(simple/derived) with    |               |           |
+| basic filter (domain equals    |               |           |
+| google.com)                    |               |           |
++--------------------------------+---------------+-----------+
+```
+
 # October 14 
 
 https://github.com/shadyabhi/jqtop/commit/b8201489d659e821e993eeee709d7746a0b2c133
