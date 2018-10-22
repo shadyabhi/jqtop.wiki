@@ -1,5 +1,9 @@
 # October 22
 
+Locking is now limited to only one field. Previously, all fields did locking and wrote on the same variable. 
+
+https://github.com/shadyabhi/jqtop/commit/10c4b15d1da1f727e912276034509494d4c1251c
+
 ```
 +--------------------------------+---------------+-----------+
 |          DESCRIPTION           | TIME ELAPSED  |    QPS    |
